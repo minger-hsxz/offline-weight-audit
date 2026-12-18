@@ -1,6 +1,6 @@
 # 案例报告：DeepSeek-V4.1-Flash 0910 / 1017 / 1214
 
-> 本仓库的第一案。通用方法见 [METHOD.md](METHOD.md)；其他模型的结论表将按案例追加。
+> 本仓库的第一案。通用方法见 [METHOD.md](METHOD.md)；第二案见 [QWEN27B.md](QWEN27B.md)。
 
 ## 说明
 
@@ -75,7 +75,7 @@
 
 ## 5. 原始数值与复跑
 
-- 汇总快照：[examples/results_summary.json](../examples/results_summary.json)  
+- 汇总快照：[examples/deepseek_flash_summary.json](../examples/deepseek_flash_summary.json)  
 - 安装与命令：见仓库 [README.md](../README.md)  
 - 指标与反量化口径：见 [METHOD.md](METHOD.md)
 

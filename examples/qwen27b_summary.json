@@ -1,0 +1,54 @@
+{
+  "study": "Qwen3.5/3.6/3.8-27B offline weight geometry",
+  "date": "2026-12-18",
+  "case": "qwen27b",
+  "disclaimer": "Second case. Official claim is architectural foundation of Qwen3.5 only; weight genealogy is not an official statement. L2/cosine are geometric hints, not proof of training lineage.",
+  "structure": {
+    "tensor_count": 1199,
+    "keysets_equal": true,
+    "dtype_mismatch_count": 96,
+    "shard_counts": {
+      "35": 11,
+      "36": 15,
+      "38": 18
+    }
+  },
+  "geometry": {
+    "pooled_rel_delta": {
+      "35_36_over_35": 0.26491436575090666,
+      "36_38_over_36": 0.4652203575116819,
+      "35_38_over_35": 0.4507493410040611
+    },
+    "cos_d35_36__d36_38": -0.31725894041901626,
+    "step_ratio_36_38_over_35_36": 1.729954058312492,
+    "layer_successive_cosine_median": -0.3100011372695215,
+    "rumor_readout": {
+      "pooled_rel_35_38_over_35": 0.4507493410040611,
+      "pooled_rel_36_38_over_36": 0.4652203575116819,
+      "closer_to_35_than_36": true,
+      "successive_delta_cosine": -0.31725894041901626
+    },
+    "bit_identical_tensor_counts": {
+      "35_36": 4,
+      "36_38": 0,
+      "35_38": 0
+    }
+  },
+  "update_rank_sample": {
+    "note": "entropy effective-rank / full rank; large mats subsampled to max_side=2048",
+    "eligible": {
+      "lang_mlp": 192,
+      "lang_linear_attn": 240,
+      "lang_full_attn": 64,
+      "vision": 111,
+      "mtp": 8
+    },
+    "median_rank_fraction_across_sampled_steps": {
+      "lang_mlp": 0.7951,
+      "lang_linear_attn": 0.7891,
+      "lang_full_attn": 0.8311,
+      "vision": 0.8058,
+      "mtp": 0.787
+    }
+  }
+}

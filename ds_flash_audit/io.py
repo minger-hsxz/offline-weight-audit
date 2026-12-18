@@ -67,6 +67,7 @@ def dtype_catalog(root: Path, weight_map: Dict[str, str]):
 
 
 def group_of(key: str) -> str:
+    """DeepSeek-V4.1-Flash tensor grouping (first case)."""
     if key.startswith("vision."):
         return "vision"
     if "engram" in key:
@@ -82,3 +83,38 @@ def group_of(key: str) -> str:
     if key.startswith("mtp."):
         return "mtp"
     return "other"
+
+
+def qwen27b_group_of(key: str) -> str:
+    """Qwen3.5/3.6/3.8-27B tensor grouping (HF Transformers layout)."""
+    if key.startswith("model.visual.") or key.startswith("visual."):
+        return "vision"
+    if key.startswith("mtp."):
+        return "mtp"
+    if key == "lm_head.weight":
+        return "lm_head"
+    if "embed_tokens" in key:
+        return "embed"
+    if key.startswith("model.language_model.layers."):
+        if ".linear_attn." in key:
+            return "lang_linear_attn"
+        if ".self_attn." in key:
+            return "lang_full_attn"
+        if ".mlp." in key:
+            return "lang_mlp"
+        return "lang_norm_other"
+    if key.startswith("model.language_model."):
+        return "lang_other"
+    return "other"
+
+
+def qwen27b_layer_id(key: str):
+    """Return language-model layer index, or None."""
+    prefix = "model.language_model.layers."
+    if not key.startswith(prefix):
+        return None
+    rest = key[len(prefix) :]
+    layer = rest.split(".", 1)[0]
+    if layer.isdigit():
+        return int(layer)
+    return None

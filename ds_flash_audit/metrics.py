@@ -30,6 +30,14 @@ def step_ratio(delta_a: float, delta_b: float) -> Optional[float]:
     return delta_b / delta_a
 
 
+def cosine_from_dots(dot_ab: float, norm_a: float, norm_b: float) -> Optional[float]:
+    """Cosine similarity from pre-aggregated Frobenius dots/norms."""
+    denom = norm_a * norm_b
+    if denom <= 0:
+        return None
+    return float(dot_ab / denom)
+
+
 def summarize(values: Iterable[float]) -> Optional[Dict[str, float]]:
     xs = [float(v) for v in values if v is not None]
     if not xs:
@@ -46,12 +54,42 @@ def summarize(values: Iterable[float]) -> Optional[Dict[str, float]]:
     }
 
 
-def effective_rank_fraction(delta: np.ndarray) -> Dict[str, float]:
-    """Entropy-based effective rank / min(m, n)."""
-    singular = np.linalg.svd(delta.astype(np.float64), compute_uv=False)
+def effective_rank_fraction(
+    delta: np.ndarray, max_side: Optional[int] = None, seed: int = 0
+) -> Dict[str, float]:
+    """Entropy-based effective rank / min(m, n).
+
+    If ``max_side`` is set and either dimension exceeds it, randomly subsample
+    rows/cols (fixed seed) before SVD so large dense MLP / attn matrices stay tractable.
+    """
+    arr = np.asarray(delta)
+    if arr.ndim != 2:
+        raise ValueError("effective_rank_fraction expects a 2D array")
+    subsampled = False
+    if max_side is not None:
+        rows, cols = arr.shape
+        if rows > max_side or cols > max_side:
+            rng = np.random.RandomState(seed)
+            row_idx = (
+                rng.choice(rows, size=max_side, replace=False)
+                if rows > max_side
+                else np.arange(rows)
+            )
+            col_idx = (
+                rng.choice(cols, size=max_side, replace=False)
+                if cols > max_side
+                else np.arange(cols)
+            )
+            arr = arr[np.ix_(row_idx, col_idx)]
+            subsampled = True
+    singular = np.linalg.svd(arr.astype(np.float64, copy=False), compute_uv=False)
     total = float(singular.sum())
     if total <= 0:
-        return {"effective_rank": 0.0, "rank_fraction": 0.0}
-    mass = singular[singular > 0] / total
-    eff = float(np.exp(-np.dot(mass, np.log(mass))))
-    return {"effective_rank": eff, "rank_fraction": eff / float(len(singular))}
+        out = {"effective_rank": 0.0, "rank_fraction": 0.0}
+    else:
+        mass = singular[singular > 0] / total
+        eff = float(np.exp(-np.dot(mass, np.log(mass))))
+        out = {"effective_rank": eff, "rank_fraction": eff / float(len(singular))}
+    if subsampled:
+        out["subsampled_to"] = list(arr.shape)
+    return out

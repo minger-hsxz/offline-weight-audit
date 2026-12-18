@@ -6,6 +6,7 @@ dist/
 build/
 .venv/
 venv/
-out_*.json
+# local run outputs at repo root (keep examples/)
+/out_*.json
 *.safetensors
 .DS_Store

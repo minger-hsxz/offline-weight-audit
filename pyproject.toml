@@ -4,9 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "offline-weight-audit"
-version = "0.1.0"
-description = "Offline checkpoint weight audits (first case: DeepSeek-V4.1-Flash 0910/1017/1214; more models planned)"
+version = "0.2.0"
+description = "Offline isomorphic-checkpoint weight audits (DeepSeek-V4.1-Flash; Qwen3.5/3.6/3.8-27B)"
 readme = "README.md"
+# English overview: README.en.md
 requires-python = ">=3.9"
 license = { text = "MIT" }
 authors = [{ name = "Independent technical reproduction" }]
@@ -16,6 +17,7 @@ keywords = [
   "weight-audit",
   "safetensors",
   "deepseek",
+  "qwen",
   "moe",
 ]
 dependencies = [
@@ -25,6 +27,7 @@ dependencies = [
 ]
 
 [project.scripts]
+weight-audit = "ds_flash_audit.cli:main"
 ds-flash-audit = "ds_flash_audit.cli:main"
 
 [tool.setuptools.packages.find]
