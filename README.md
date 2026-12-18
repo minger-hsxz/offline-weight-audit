@@ -123,7 +123,7 @@ weight-audit --case qwen27b --root /data/models/Qwen --out out_qwen.json all-lig
 子命令：`structure` · `geometry` · `update-rank` · `all-light`  
 （DeepSeek 专用子命令在本案会报错。）
 
-**几何要点（魔搭权重，2026-12-18）：** 相对步长 3.5→3.6 ≈ **0.265**，3.6→3.8 ≈ **0.465**，3.5→3.8 ≈ **0.451**；\(\cos(\Delta_{3.5\to3.6},\Delta_{3.6\to3.8})\approx\mathbf{-0.317}\)。更像并非经 3.6 干净串行续训——仍只是几何旁证。详见 [`docs/QWEN27B.md`](docs/QWEN27B.md)。
+**几何要点（魔搭权重，2026-12-18）：** 相对步长 3.5→3.6 ≈ **0.265**，3.6→3.8 ≈ **0.465**，3.5→3.8 ≈ **0.451**；$\cos(\Delta_{3.5\to3.6},\Delta_{3.6\to3.8})\approx -0.317$。更像并非经 3.6 干净串行续训——仍只是几何旁证。详见 [`docs/QWEN27B.md`](docs/QWEN27B.md)。
 
 ---
 

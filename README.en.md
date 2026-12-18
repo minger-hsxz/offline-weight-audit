@@ -112,7 +112,7 @@ weight-audit --case qwen27b --root /data/models/Qwen --out out_qwen.json all-lig
 
 Subcommands: `structure` · `geometry` · `update-rank` · `all-light`.
 
-**Headline geometry (ModelScope, 2026-12-18):** rel. steps 3.5→3.6 ≈ **0.265**, 3.6→3.8 ≈ **0.465**, 3.5→3.8 ≈ **0.451**; \(\cos(\Delta_{3.5\to3.6},\Delta_{3.6\to3.8})\approx\mathbf{-0.317}\). Suggests not a clean serial path through 3.6—still only a geometric hint. See [`docs/QWEN27B.md`](docs/QWEN27B.md).
+**Headline geometry (ModelScope, 2026-12-18):** rel. steps 3.5→3.6 ≈ **0.265**, 3.6→3.8 ≈ **0.465**, 3.5→3.8 ≈ **0.451**; $\cos(\Delta_{3.5\to3.6},\Delta_{3.6\to3.8})\approx -0.317$. Suggests not a clean serial path through 3.6—still only a geometric hint. See [`docs/QWEN27B.md`](docs/QWEN27B.md).
 
 ---
 
