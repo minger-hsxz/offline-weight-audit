@@ -8,6 +8,14 @@ This repo is a small measurement toolkit plus reproducible case reports. Shared 
 
 Case writeups under `docs/` are primarily in Chinese (`METHOD.md`, `REPORT.md`, `QWEN27B.md`).
 
+## Note on provenance
+
+The measurement approach starts from reproducing the **offline-checkable technical claims** in a [community post](https://linux.do/t/topic/3362238) (isomorphic checkpoints, norm contraction, update step size, effective rank, Engram changes, etc.). The original post is emotionally charged; this work does **not** discuss that framing—only weight-side checks.
+
+We implement that post’s operable ideas and then extend them—both in **analysis dimensions** (e.g. three-point relative displacement, successive-delta cosine) and in **model cases** (Qwen3.5/3.6/3.8-27B beyond DeepSeek-V4.1-Flash). **Validity remains tied to that post’s theory and operationalization**; we do not independently guarantee correctness or completeness. Where our numbers disagree with the post (or other claims), that **may** only reflect a mismatch with this implementation’s measurement choices—not that the source is necessarily wrong. Geometry alone does not prove training genealogy.
+
+The public code is mainly so others can reproduce these cases and adapt paths, tensor names, and quant layouts to more models.
+
 ## Cases
 
 | Case (`--case`) | Checkpoints | What it stresses |
@@ -15,11 +23,9 @@ Case writeups under `docs/` are primarily in Chinese (`METHOD.md`, `REPORT.md`, 
 | `deepseek-flash` (default) | DeepSeek-V4.1-Flash 0910 / 1017 / 1214 | MoE gate bias, float norms, **FP4 experts**, Engram tables |
 | `qwen27b` | Qwen3.5 / 3.6 / 3.8 dense 27B | Pairwise relative L2, successive-delta **cosine**, rank sampling |
 
-- Case 1: [`docs/REPORT.md`](docs/REPORT.md) — technical claims from a [community post](https://linux.do/t/topic/3362238) (emotional framing out of scope)
-- Case 2: [`docs/QWEN27B.md`](docs/QWEN27B.md) — geometry vs the rumor that 3.8 continued from 3.5 rather than 3.6
+- Case 1: [`docs/REPORT.md`](docs/REPORT.md)
+- Case 2: [`docs/QWEN27B.md`](docs/QWEN27B.md)
 - Metrics: [`docs/METHOD.md`](docs/METHOD.md)
-
-Effectiveness follows the measurement definitions we implement. Disagreement with a source claim may be an operationalization mismatch. Geometry alone does not prove training genealogy.
 
 ## Install
 
