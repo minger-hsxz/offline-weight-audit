@@ -1,0 +1,43 @@
+{
+  "study": "DeepSeek-V4.1-Flash 0910/1017/1214 offline weight audit",
+  "date": "2026-12-17",
+  "source_post": "https://linux.do/t/topic/3362238",
+  "case": "deepseek-v41-flash",
+  "disclaimer": "First case in a multi-model offline weight-audit repo. Source post is emotionally charged; this work checks technical weight claims only, reuses that measurement logic, and extends some analyses—effectiveness is not independently guaranteed. Mismatches may be reproduction/operationalization error. Intended to help others reproduce and adapt to other models.",
+  "structure": {
+    "tensor_count": 96085,
+    "keysets_equal": true
+  },
+  "gate_bias": {
+    "n": 86,
+    "bit_identical_1017_1214": "86/86",
+    "bit_identical_0910_1017": "18/86",
+    "maxabs_0910_1017_max": 3.814697265625e-06
+  },
+  "float_norms": {
+    "aligner_contraction_pct": 4.16,
+    "vision_contraction_pct": 3.32,
+    "backbone_contraction_pct": 0.05,
+    "overall_float_contraction_pct": -0.80,
+    "layer_step_ratio_median": 1.62,
+    "layer_step_ratio_in_1_5_2_5": "37/40"
+  },
+  "fp4_experts": {
+    "matrices": 46080,
+    "pooled_contraction_pct": 4.0509,
+    "median_contraction_pct": 4.0636,
+    "in_3_8_to_4_3": 43807
+  },
+  "engram": {
+    "total_gb": 196.614,
+    "layers": {
+      "layers.1.engram.embed.weight": {"changed_entry_fraction": 0.3188, "changed_row_fraction": 1.0},
+      "layers.14.engram.embed.weight": {"changed_entry_fraction": 0.3451, "changed_row_fraction": 1.0}
+    }
+  },
+  "update_rank_sample": {
+    "note": "entropy effective-rank / full rank; backbone+vision 16 matrices each",
+    "median_rank_fraction_0910_to_1017": 0.9558,
+    "median_rank_fraction_1017_to_1214": 0.9412
+  }
+}
